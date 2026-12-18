@@ -814,7 +814,7 @@ body.dk{overflow:hidden}
   <div class="in">
     <span class="lab rv">Laboratorio de sabores</span>
     <h2 class="wd">Pioneros en <span class="g">sabor.</span></h2>
-    <p class="lead rv d2" style="margin-top:22px">Pioneros en el desarrollo de sabores de proteínas y aminoácidos: del Petazeta® de verdad en nuestra creatina a los clásicos de la infancia en un shaker. Pasa el ratón por un sabor (o tócalo) y pruébalo.</p>
+    <p class="lead rv d2" style="margin-top:22px">Pioneros en el desarrollo de sabores de proteínas y aminoácidos: del Petazeta® de verdad en nuestra creatina a los clásicos de la infancia en un shaker.</p>
     <div class="fw" id="fw"></div>
     <p id="ftxt" aria-live="polite"></p>
   </div>
@@ -1492,7 +1492,7 @@ const FX=(()=>{
   Sd.p({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,drag:7,stick:true,floor:false,tumble:false,a:a+Math.PI/2,va:0,sz:r,paint:g=>{const gr=g.createLinearGradient(-r,-r,r,r);gr.addColorStop(0,'#4a3a32');gr.addColorStop(1,'#0c0806');g.fillStyle=gr;g.beginPath();g.moveTo(0,-r*1.3);g.bezierCurveTo(r*.9,-r*.4,r*.8,r,0,r);g.bezierCurveTo(-r*.8,r,-r*.9,-r*.4,0,-r*1.3);g.fill();g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.ellipse(-r*.25,-r*.2,r*.15,r*.35,0,0,TAU);g.fill()}})}}
 
  const RM=matchMedia('(prefers-reduced-motion:reduce)'),lastT=new Map();
- return (i,x,y)=>{if(RM.matches)return;const t=performance.now();if(t-(lastT.get(i)||0)<1300||t-(lastT.get('g')||0)<650)return;lastT.set(i,t);lastT.set('g',t);
+ return (i,x,y)=>{if(RM.matches)return;const t=performance.now();if(t-(lastT.get('g')||0)<350)return;lastT.set(i,t);lastT.set('g',t);
   const c=FK[i][1];
   if(c.liquid)splash(x,y,c.liquid,{tr:c.tr,cream:c.cream,runR:c.cream?16:12,runP:c.cream?.3:.38});
   if(c.drip)drip(c.drip);
@@ -1506,10 +1506,8 @@ const FX=(()=>{
   if(c.berries)berries(x,y)}})();
 const flTile=(f,i)=>`<button type="button" class="${FK[i][1].photo?'ph':''}" style="--c:${f[1]};--t:${f[3]||'#111'}" data-f="${i}"><span class="im"><img src="img/fl2/${FK[i][0]}.webp" alt="" loading="lazy"></span><b>${f[0]}</b></button>`;
 const flShow=(b,ev)=>{const i=+b.dataset.f;$$('#fw button').forEach(x=>x.classList.toggle('on',x===b));const t=$('#ftxt');t.innerHTML=`<b style="color:${F[i][1]}">${F[i][0]}</b> ${F[i][2]}`;const r=b.getBoundingClientRect();FX(i,ev&&ev.clientX?ev.clientX:r.left+r.width/2,ev&&ev.clientY?ev.clientY:r.top+r.height/2)};
-const HOV=matchMedia('(hover:hover)').matches;
 $('#fw').innerHTML=F.map(flTile).join('');
 $('#fw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)flShow(b,e)});
-if(HOV)$$('#fw button').forEach(b=>b.addEventListener('mouseenter',e=>flShow(b,e)));
 $('#tg').innerHTML=T.map((t,i)=>`<a class="tm rv d${i%4}" href="${t[2]?'https://www.instagram.com/'+t[2]+'/':ATH}" target="_blank" rel="noopener"><b>${t[0]}</b><span>${t[1]}</span><em>${t[2]?'@'+t[2]:'Página de atletas'} ↗</em></a>`).join('');
 
 /* ---------- chapters ---------- */
@@ -1568,7 +1566,7 @@ $('#ding').innerHTML=[...I1,...I2].map(([f,n],i)=>`<span class="a" style="--d:${
 const CATK={protein:['isolate','whey80','wheynova'],creatine:['crealuxe','clonapure','creatine'],perf:['prework','amino10','nostim'],hydra:['hydra','intrawork','intratrain'],health:['mag3','omega3','beauty'],food:['tender','cream','rings']};
 const pidx=k=>P.findIndex(p=>p[0]===k);
 const DK=['isolate','whey80','isoluxe','crealuxe','map','hydra','beauty','nasal','tender','flapjack'];$('#dcats').innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>DK.includes(p[0])).map(([p,i],j)=>`<button data-p="${i}" class="a" style="--d:${Math.min(j,6)+2};background:none;border:0;padding:0;text-align:left;color:#fff;display:flex;flex-direction:column;min-height:0;cursor:pointer"><span style="flex:1;min-height:0;border-radius:22px;overflow:hidden;background:#111;display:block">${PM[p[0]]==='v'?`<video src="vid/p/${p[0]}.mp4" poster="vid/p/${p[0]}.jpg" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:cover;display:block"></video>`:`<img src="img/lp/${p[0]}.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`}</span><b style="font-size:22px;font-weight:500;margin-top:12px;line-height:1.2">${esc(p[1])}</b></button>`).join('');
-$('#dflav').innerHTML=F.map(flTile).join('');$$('#dflav button').forEach(b=>{const go=e=>{const i=+b.dataset.f;FX(i,e.clientX||innerWidth/2,e.clientY||innerHeight/2)};b.addEventListener('mouseenter',go);b.addEventListener('click',go)});
+$('#dflav').innerHTML=F.map(flTile).join('');$$('#dflav button').forEach(b=>{const go=e=>{const i=+b.dataset.f;FX(i,e.clientX||innerWidth/2,e.clientY||innerHeight/2)};b.addEventListener('click',go)});
 $('#dteam').innerHTML=T.slice(0,12).map(t=>`<div style="border:1px solid var(--line);border-radius:18px;padding:16px 20px;background:var(--bg3)"><b style="font:italic 700 26px/1.1 var(--k);display:block">${t[0]}</b><span style="font-size:18px;color:var(--mute)">${t[1]}</span></div>`).join('');
 $('#dwhy').innerHTML=WHY.map((w,i)=>`<div class="a" style="--d:${i+2};display:flex;gap:22px;align-items:flex-start"><b style="font:italic 700 52px/1 var(--k);color:var(--gold);flex:none;width:104px;padding-right:8px">0${i+1}</b><div><b style="font:italic 700 36px/1.1 var(--k);display:block">${w[0]}</b><p class="sm" style="margin:8px 0 0;color:var(--mute)">${w[1]}</p></div></div>`).join('');
 const fit=()=>{stage.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080))};
