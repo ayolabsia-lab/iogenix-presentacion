@@ -138,6 +138,9 @@ header .lg{width:clamp(110px,10vw,148px)}
 .vals button[aria-pressed=true],.vals button:hover{background:var(--gold);color:#111;border-color:var(--gold)}
 #vtxt{min-height:3.4em;margin-top:16px;color:#e1e4e8;font-size:18px;font-weight:300;transition:opacity .3s}
 .qb blockquote{margin:0;font-family:var(--k);font-style:italic;font-size:clamp(34px,5vw,84px);line-height:1.06;max-width:19ch}
+.evo{display:grid;grid-template-columns:1fr auto;gap:clamp(30px,5vw,90px);align-items:center}
+.evo .phone{width:clamp(200px,18vw,290px)}
+@media(max-width:820px){.evo{grid-template-columns:1fr;justify-items:center}.evo>div{justify-self:stretch}}
 .qb cite{display:block;margin-top:28px;font:400 16px var(--r);color:var(--mute);font-style:normal}
 
 /* phones: caption sits under the frame, never over the video */
@@ -283,10 +286,22 @@ dialog::backdrop{background:rgba(8,9,10,.85);backdrop-filter:blur(8px)}
 .nc .nw{background:#111;color:var(--gold);top:18px;left:18px}
 
 /* flavours */
-.fw{display:flex;flex-wrap:wrap;gap:12px;margin-top:5vh}
-.fw button{border:0;border-radius:999px;padding:12px 22px;font-size:clamp(15px,1.2vw,18px);font-weight:500;background:var(--c,#333);color:var(--t,#111);transition:transform .35s var(--ease),box-shadow .35s;min-height:48px}
-.fw button:hover{transform:translateY(-5px) rotate(-2deg);box-shadow:0 16px 28px rgba(0,0,0,.4)}
-#ftxt{margin-top:24px;font-size:18px;color:#e1e4e8;min-height:2em;font-weight:300}
+.fw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:5vh}
+.fw button{position:relative;border:0;border-radius:20px;padding:0;aspect-ratio:1/1.12;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;color:var(--t,#111);background:radial-gradient(circle at 50% 36%,color-mix(in srgb,var(--c) 70%,#fff) 0,var(--c) 52%,color-mix(in srgb,var(--c) 62%,#000) 100%);transition:transform .35s var(--ease),box-shadow .35s}
+.fw .im{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12% 10% 2%}
+.fw img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));transition:transform .5s var(--ease)}
+.fw b{display:block;padding:6px 8px 11px;font-size:clamp(12px,.92vw,15px);font-weight:600;line-height:1.15;text-align:center}
+.fw button:hover,.fw button.on{transform:translateY(-6px) rotate(-1.5deg);box-shadow:0 18px 30px rgba(0,0,0,.45)}
+.fw button:hover img,.fw button.on img{transform:scale(1.14) rotate(-7deg)}
+.fw button.on{outline:3px solid #fff;outline-offset:3px}
+.fwd{gap:14px;margin-top:22px}.fwd button{aspect-ratio:auto;height:150px;border-radius:18px}.fwd b{font-size:17px;padding:4px 6px 10px}
+#ftxt{margin-top:22px;font-size:18px;color:#e1e4e8;min-height:2em;font-weight:300}#ftxt b{font-weight:700;margin-right:6px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:2147483000;overflow:hidden}
+#fx>*{position:absolute;will-change:transform,opacity}
+.fxd{border-radius:0 0 999px 999px}.fxd::after{content:"";position:absolute;left:-22%;bottom:0;width:144%;aspect-ratio:1;border-radius:50%;background:inherit;transform:translateY(45%)}
+.fxb{left:0;right:0;top:0;height:34px;border-radius:0 0 50% 50%/0 0 100% 100%}
+.fxp{border-radius:50%}.fxi{height:auto}.fxu{border-radius:50%;border:2px solid;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),transparent 45%)}
+.fxf,.fxz{left:0;top:0;width:100%;height:100%}.fxz path{filter:drop-shadow(0 0 6px #fff36b)}
 
 /* team */
 .tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:5vh}
@@ -334,6 +349,7 @@ dialog::backdrop{background:rgba(8,9,10,.85);backdrop-filter:blur(8px)}
 .wr figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
 
 /* care */
+.fplogo{display:block;width:min(320px,70%);height:auto;margin-top:34px}
 .cg4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:5vh}
 .cc{background:var(--bg3);border:1px solid var(--line);border-radius:22px;padding:26px;transition:all .4s var(--ease)}
 .cc:hover{border-color:var(--gold);transform:translateY(-5px)}
@@ -428,7 +444,7 @@ body.dk{overflow:hidden}
 .vids,.posts{grid-template-columns:repeat(2,minmax(0,1fr))}
 #rail{display:none}
 }
-@media(max-width:820px){
+@media(max-width:820px){.fw{grid-template-columns:repeat(3,minmax(0,1fr))}
 .split,.club.on,.media2,.camp,.tg2,#menu,.wb{grid-template-columns:minmax(0,1fr)}
 #menu .mi{display:none}
 .phones{justify-content:center}
@@ -619,9 +635,11 @@ body.dk{overflow:hidden}
   <div class="bgi"><img src="img/l/r_nave.webp" alt="" loading="lazy"></div>
   <div class="shade"></div>
   <div class="in">
-    <span class="lab rv">Evolución de marca</span>
-    <blockquote class="wd">Una marca en evolución: la misma calidad, ahora más <span class="g">conectada</span> con tu forma de vivir.</blockquote>
-    <cite class="rv d3">Manual de marca iO.GENIX, 2026</cite>
+    <div class="evo">
+      <div><span class="lab rv">Evolución de marca</span>
+      <blockquote class="wd">Una marca en evolución: la misma calidad, ahora más <span class="g">conectada</span> con tu forma de vivir.</blockquote></div>
+      <figure class="phone rv d2"><video src="vid/evolucion.mp4" poster="vid/evolucion.jpg" muted loop playsinline preload="none"></video></figure>
+    </div>
   </div>
 </section>
 
@@ -747,8 +765,8 @@ body.dk{overflow:hidden}
       <div>
         <span class="lab rv">Deportistas de cada día</span>
         <h2 class="wd">Allí donde se <span class="g">entrena,</span> estamos.</h2>
-        <p class="lead rv d2" style="margin-top:24px">Estamos en Francia, donde la marca gana reconocimiento dentro de Fitness Park, y desde 2024 somos la primera marca de suplementos presente en todos los gimnasios Fitness Park de España. Celebramos con sus comunidades y organizamos retos con nuestros atletas.</p>
-        <div class="btns rv d3"><a class="btn" href="https://www.instagram.com/reel/DgiDGuPheLT/" target="_blank" rel="noopener">Fitness Park Puerto Venecia, 5 años</a><a class="btn" href="https://www.instagram.com/reel/DgxHP5VplGI/" target="_blank" rel="noopener">El reto</a></div>
+        <p class="lead rv d2" style="margin-top:24px">Desde 2024 somos la primera marca de suplementos presente en todos los gimnasios Fitness Park de España. Celebramos con sus comunidades y organizamos retos con nuestros atletas.</p>
+        <img class="fplogo rv d3" src="img/l/fitnesspark_logo.svg" alt="Fitness Park" width="1002" height="204">
       </div>
       <div class="phones rv d2">
         <figure class="phone"><video src="vid/fitpark.mp4" poster="vid/fitpark.jpg" muted loop playsinline preload="none"></video><figcaption>Fitness Park Zaragoza, 5.º aniversario</figcaption></figure>
@@ -802,7 +820,7 @@ body.dk{overflow:hidden}
   <div class="in">
     <span class="lab rv">Laboratorio de sabores</span>
     <h2 class="wd">Pioneros en <span class="g">sabor.</span></h2>
-    <p class="lead rv d2" style="margin-top:22px">Pioneros en el desarrollo de sabores de proteínas y aminoácidos: del Petazeta® de verdad en nuestra creatina a los clásicos de la infancia en un shaker. Pulsa un sabor para descubrirlo.</p>
+    <p class="lead rv d2" style="margin-top:22px">Pioneros en el desarrollo de sabores de proteínas y aminoácidos: del Petazeta® de verdad en nuestra creatina a los clásicos de la infancia en un shaker. Pasa el ratón por un sabor (o tócalo) y pruébalo.</p>
     <div class="fw" id="fw"></div>
     <p id="ftxt" aria-live="polite"></p>
   </div>
@@ -852,29 +870,15 @@ body.dk{overflow:hidden}
   <div class="in">
     <span class="lab rv">Fit Wear y merchandising</span>
     <h2 class="wd">Lleva la <span class="g">marca</span> puesta.</h2>
-    <p class="lead rv d2" style="margin-top:22px">Básicos en negro con un diseño limpio: sudaderas, camisetas, tops, pantalones cortos y accesorios, además de un amplio merchandising. Esta temporada, nuestra camiseta edición especial Mundial 2026 va de regalo en pedidos de más de 129 €.</p>
+    <p class="lead rv d2" style="margin-top:22px">Básicos en negro con un diseño limpio: sudaderas, camisetas, tops, pantalones cortos y accesorios, además de un amplio merchandising.</p>
     <div class="wr">
       <figure class="rv"><div class="ph"><img src="img/l/wear_tee.webp" alt="Camiseta básica negra iO.GENIX" loading="lazy" style="object-position:50% 20%"></div></figure>
       <figure class="rv d1"><div class="ph"><img src="img/l/wear_black.webp" alt="Sudadera negra iO.GENIX" loading="lazy" style="object-position:50% 20%"></div><figcaption>Colección de entrenamiento</figcaption></figure>
       <figure class="rv d2"><video src="vid/mundial.mp4" poster="vid/mundial.jpg" muted loop playsinline preload="none"></video><figcaption>Camiseta edición especial Mundial 2026</figcaption></figure>
     </div>
-    <div class="btns rv" style="margin-top:26px"><a class="btn f" href="https://www.instagram.com/reel/DZfDFGrDLns/" target="_blank" rel="noopener">Ver la camiseta del Mundial</a><a class="btn" href="https://tienda.iogenixnutrition.com/busqueda?controller=search&amp;s=camiseta" target="_blank" rel="noopener">Comprar Fit Wear</a></div>
   </div>
 </section>
 
-<section class="sc wf alt" id="care" data-t="Experiencia de cliente">
-  <div class="in">
-    <span class="lab rv">Customer experience</span>
-    <h2 class="wd">Comprar es fácil. <span class="g">Repetir, también.</span></h2>
-    <div class="cg4">
-      <div class="cc rv"><b>24–48 h</b><p>Entrega en la España peninsular, con nuestra propia logística.</p></div>
-      <div class="cc rv d1"><b>49 €</b><p>Envío gratis desde 49 € en la España peninsular y Baleares.</p></div>
-      <div class="cc rv d2"><b>Puntos</b><p>Cada pedido suma puntos de fidelidad: 1 punto = 0,10 € de descuento en tu próximo pedido.</p></div>
-      <div class="cc rv d3"><b>1:1</b><p>Asesoramiento personal por WhatsApp y email, y un descuento de bienvenida al suscribirte a la newsletter.</p></div>
-    </div>
-    <div class="pay rv"><span>Visa</span><span>Mastercard</span><span>PayPal</span><span>Bizum</span><span>SeQura</span><span>Amazon Pay</span></div>
-  </div>
-</section>
 
 <section class="sc wf" id="partner" data-t="Por qué trabajar con nosotros">
   <div class="in">
@@ -973,11 +977,11 @@ body.dk{overflow:hidden}
 
 <section class="sl" data-t="Evolución de marca">
   <div class="bg"><img src="img/l/r_nave.webp" alt=""></div><div class="sh"></div>
-  <div class="z"><div class="col" style="left:0;width:1200px">
+  <div class="z"><div class="col" style="left:0;width:1180px">
     <span class="lab a">Evolución de marca</span>
-    <h2 class="a" style="--d:1;font-size:104px">Una marca en evolución: la misma calidad, ahora más <span class="g">conectada</span> con tu forma de vivir.</h2>
-    <p class="a sm" style="--d:2;margin-top:36px;color:var(--mute)">Manual de marca iO.GENIX, 2026</p>
-  </div></div>
+    <h2 class="a" style="--d:1;font-size:96px">Una marca en evolución: la misma calidad, ahora más <span class="g">conectada</span> con tu forma de vivir.</h2>
+  </div>
+  <div class="a" style="--d:2;position:absolute;right:40px;top:50%;margin-top:-330px;width:360px"><div class="ph9" style="height:640px"><video src="vid/evolucion.mp4" poster="vid/evolucion.jpg" muted loop playsinline preload="none"></video></div></div></div>
 </section>
 
 <section class="sl" data-t="Fabricación propia">
@@ -1079,7 +1083,7 @@ body.dk{overflow:hidden}
     <div class="col" style="left:0;width:820px">
       <span class="lab a">Deportistas de cada día</span>
       <h2 class="a" style="--d:1">Allí donde se <span class="g">entrena,</span> estamos.</h2>
-      <p class="a" style="--d:2;margin-top:30px">Estamos en Francia con Fitness Park y, desde 2024, somos la primera marca de suplementos en todos sus gimnasios de España.</p>
+      <p class="a" style="--d:2;margin-top:30px">Desde 2024 somos la primera marca de suplementos en todos los gimnasios Fitness Park de España.</p><img class="a" src="img/l/fitnesspark_logo.svg" alt="Fitness Park" style="--d:3;display:block;width:300px;margin-top:34px">
       <ul class="bul a" style="--d:3"><li>Eventos y aniversarios con la comunidad</li><li>Retos con nuestros atletas</li><li>Producto a pie de sala</li></ul>
     </div>
     <div class="a" style="--d:2;position:absolute;left:900px;top:0;width:340px"><div class="ph9" style="height:604px"><video src="vid/fitpark.mp4" poster="vid/fitpark.jpg" muted loop playsinline preload="none"></video></div><div class="cap">Fitness Park Zaragoza, 5 años</div></div>
@@ -1122,7 +1126,7 @@ body.dk{overflow:hidden}
       <span class="lab a">Laboratorio de sabores</span>
       <h2 class="a" style="--d:1">Pioneros en <span class="g">sabor.</span></h2>
       <p class="a" style="--d:2;margin-top:26px">Pioneros en el desarrollo de sabores de proteínas y aminoácidos: del Petazeta® de verdad en nuestra creatina a los clásicos de la infancia.</p>
-      <div class="a" id="dflav" style="--d:3;display:flex;flex-wrap:wrap;gap:12px;margin-top:10px"></div>
+      <div class="a fw fwd" id="dflav" style="--d:3"></div>
     </div>
     <div class="pf a" style="--d:2;left:1200px;top:40px;width:260px"><img src="img/c/cream.webp" alt=""></div>
     <div class="pf a" style="--d:3;left:1420px;top:140px;width:220px"><img src="img/c/cream2.webp" alt=""></div>
@@ -1166,7 +1170,7 @@ body.dk{overflow:hidden}
     <div style="display:flex;flex-direction:column;justify-content:center">
       <span class="lab a">Fit Wear y merchandising</span>
       <h2 class="a" style="--d:1">Lleva la <span class="g">marca</span> puesta.</h2>
-      <p class="a sm" style="--d:2;margin-top:26px">Básicos en negro con un diseño limpio y un amplio merchandising. Nuestra camiseta del Mundial 2026 va de regalo en pedidos de más de 129 €.</p>
+      <p class="a sm" style="--d:2;margin-top:26px">Básicos en negro con un diseño limpio y un amplio merchandising.</p>
     </div>
     <div class="a" style="--d:2;display:grid;grid-template-rows:1.25fr 1fr;gap:18px">
       <div class="ph"><img src="img/l/wear_black.webp" alt="" style="object-position:50% 20%"></div>
@@ -1176,22 +1180,6 @@ body.dk{overflow:hidden}
   </div>
 </section>
 
-<section class="sl" data-t="Experiencia de cliente">
-  <div class="z">
-    <div class="col" style="left:0;width:1180px">
-      <span class="lab a">Customer experience</span>
-      <h2 class="a" style="--d:1">Comprar es fácil. <span class="g">Repetir, también.</span></h2>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:46px">
-        <div class="card a" style="--d:2"><h3>24–48 h</h3><p>Entrega en la España peninsular, con logística propia.</p></div>
-        <div class="card a" style="--d:3"><h3>49 €</h3><p>Envío gratis desde 49 € en la España peninsular y Baleares.</p></div>
-        <div class="card a" style="--d:4"><h3>Puntos</h3><p>1 punto = 0,10 € de descuento en el siguiente pedido.</p></div>
-        <div class="card a" style="--d:5"><h3>1:1</h3><p>Asesoramiento personal por WhatsApp y email.</p></div>
-      </div>
-    </div>
-    <div class="pf a" style="--d:2;left:1330px;top:60px;width:250px"><img src="img/c/rings.webp" alt=""></div>
-    <div class="pf a" style="--d:3;left:1380px;top:400px;width:240px"><img src="img/c/brownie1.webp" alt=""></div>
-  </div>
-</section>
 
 <section class="sl" data-t="Por qué trabajar con nosotros">
   <div class="z">
@@ -1227,7 +1215,7 @@ body.dk{overflow:hidden}
 <dialog id="pm" aria-label="Ficha de producto"><div class="md" id="pmc"></div></dialog>
 <dialog id="lb" aria-label="Imagen"><div class="lbw"><button class="x" data-close aria-label="Cerrar">×</button><img alt=""></div></dialog>
 
-<script src="js/eu2.js"></script>
+<script src="js/eu3.js"></script>
 <script src="js/eum.js"></script>
 <script>
 {
@@ -1320,8 +1308,42 @@ const pm=$('#pm'),pmc=$('#pmc');
 const openP=i=>{const p=P[i];pmc.innerHTML=`<button class="x" data-close aria-label="Cerrar">×</button><div class="pic"><img src="img/c/${p[0]}.webp" alt="${esc(p[1])}"></div><div class="tx"><span class="tag">${esc(p[3])}</span><h3>${esc(p[1])}</h3><p class="lead">${esc(p[4])}</p><p class="mute">Categoría: ${CATS[p[2]]}</p><div class="btns" style="margin-top:20px"><a class="btn f" href="${pURL(p)}" target="_blank" rel="noopener">Ver en la tienda</a></div>${INFO.has(p[0])?`<div class="info"><img src="img/i/${p[0]}.webp" alt="Infografía completa de ${esc(p[1])}" loading="lazy"></div><span class="hint">Desliza para ver la ficha completa</span>`:''}</div>`;pm.showModal()};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-p]');if(c){openP(+c.dataset.p);return}if(e.target.closest('[data-close]')){e.target.closest('dialog').close();return}if(e.target.tagName==='DIALOG')e.target.close()});
 const NEWS=P.map((p,i)=>[p,i]).filter(([p])=>p[6]);
-$('#fw').innerHTML=F.map((f,i)=>`<button style="--c:${f[1]};--t:${f[3]||'#111'}" data-f="${i}">${f[0]}</button>`).join('');
-$('#fw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('#ftxt').textContent=F[b.dataset.f][0]+': '+F[b.dataset.f][2]});
+/* ---------- flavour effects ---------- */
+const FK=[['candy','crackle',['#ff6fb5','#ffd0e1','#ffffff','#8be9ff','#c58cff']],['cola','fizz',['#7a3b1f','#c98b4a','#ffffff']],['petit','splash',['#ff9fbf']],['pist','drip',['#a9d36f']],['crema','roll'],['energy','zap',['#fff36b','#3fd0ff','#ffffff']],['sandia','splash',['#ff3b55'],1],['greek','rain'],['mango','splash',['#ffb22e']],['icetea','splash',['#ffa772']],['rings','rain'],['rocher','drip',['#6b3e1e']],['croissant','roll'],['black','crumbs',['#1c1513','#3a2a22','#5a4034']],['spec','roll'],['maria','rain'],['amaz','drip',['#4a2a17']],['dream','crumbs',['#c98b4a','#3a2414','#f3e6cf']]];
+const FX=(()=>{const L=document.createElement('div');L.id='fx';L.setAttribute('aria-hidden','true');document.body.append(L);
+const NS='http://www.w3.org/2000/svg',R=(a,b)=>a+Math.random()*(b-a),P=a=>a[Math.floor(Math.random()*a.length)],W=()=>innerWidth,H=()=>innerHeight;
+const fin=(e,a)=>a.finished.then(()=>e.remove(),()=>e.remove());
+const el=(c,st,tag='div')=>{const e=document.createElement(tag);e.className=c;Object.assign(e.style,st);L.append(e);return e};
+const blob=n=>{const p=[];for(let i=0;i<n;i++){const a=i/n*6.283,r=i%2?R(.42,.62):R(.8,1);p.push([50+Math.cos(a)*r*46,50+Math.sin(a)*r*46])}let d=`M${(p[0][0]+p[n-1][0])/2} ${(p[0][1]+p[n-1][1])/2}`;for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n];d+=` Q${a[0]} ${a[1]} ${(a[0]+b[0])/2} ${(a[1]+b[1])/2}`}return d+'Z'};
+const drop=(x,y,w,c,h,del=0)=>{const d=el('fxd',{left:x-w/2+'px',top:y+'px',width:w+'px',height:'0px',background:c});fin(d,d.animate([{height:'0px',opacity:1},{height:h*.3+'px',offset:.25},{height:h+'px',opacity:1,offset:.8},{height:h+'px',opacity:0}],{duration:R(2200,3200),delay:del,easing:'cubic-bezier(.55,0,.6,1)',fill:'both'}))};
+function splash(x,y,c,seeds){const s=Math.min(W(),H())*R(.6,.85),sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 100 100');sv.setAttribute('class','fxs');Object.assign(sv.style,{left:x-s/2+'px',top:y-s/2+'px',width:s+'px',height:s+'px'});
+ let h=`<path d="${blob(24)}" fill="${c}"/>`;for(let i=0;i<12;i++){const a=R(0,6.28),r=R(44,52);h+=`<circle cx="${50+Math.cos(a)*r}" cy="${50+Math.sin(a)*r}" r="${R(.8,3.2)}" fill="${c}"/>`}
+ if(seeds)for(let i=0;i<14;i++){const a=R(0,6.28),r=R(4,30);h+=`<ellipse cx="${50+Math.cos(a)*r}" cy="${50+Math.sin(a)*r}" rx="1.3" ry="2.1" transform="rotate(${R(0,180)} ${50+Math.cos(a)*r} ${50+Math.sin(a)*r})" fill="#1a1010"/>`}
+ sv.innerHTML=h;L.append(sv);const rot=R(-25,25);
+ fin(sv,sv.animate([{transform:`scale(.05) rotate(${rot}deg)`},{transform:`scale(1.08) rotate(${rot}deg)`,offset:.1},{transform:`scale(1) rotate(${rot}deg)`,opacity:.96,offset:.6},{transform:`scale(1) rotate(${rot}deg)`,opacity:0}],{duration:2600,easing:'ease-out',fill:'forwards'}));
+ for(let i=0;i<7;i++)drop(x+R(-.3,.3)*s,y+R(.05,.25)*s,R(10,26),c,R(90,320),250);
+ for(let i=0;i<16;i++){const z=R(8,22),a=R(0,6.28),v=R(.45,.95)*s,p=el('fxp',{left:x-z/2+'px',top:y-z/2+'px',width:z+'px',height:z+'px',background:c});const tx=Math.cos(a)*v,ty=Math.sin(a)*v;fin(p,p.animate([{transform:'translate(0,0) scale(.3)'},{transform:`translate(${tx}px,${ty}px) scale(1)`,offset:.3},{transform:`translate(${tx}px,${ty+R(120,320)}px) scale(.7)`,opacity:0}],{duration:R(1300,1900),easing:'cubic-bezier(.2,.8,.4,1)',fill:'forwards'}))}}
+function drip(c){const b=el('fxb',{background:c});fin(b,b.animate([{transform:'translateY(-110%)'},{transform:'translateY(0)',offset:.12},{transform:'translateY(0)',opacity:1,offset:.8},{transform:'translateY(0)',opacity:0}],{duration:3000,easing:'ease-out',fill:'forwards'}));
+ const n=Math.max(8,Math.round(W()/60));for(let i=0;i<n;i++)drop((i+.5)*W()/n+R(-14,14),28,R(16,48),c,R(.12,.75)*H(),R(0,500))}
+function sprites(src,mode){const n=mode==='roll'?7:18;for(let i=0;i<n;i++){const s=mode==='roll'?R(80,140):R(48,110),im=el('fxi',{width:s+'px'},'img');im.src=src;im.alt='';let a;
+ if(mode==='roll'){const dir=i%2?1:-1,y=H()-s-R(8,H()*.4);Object.assign(im.style,{top:y+'px',left:(dir>0?-s-30:W()+30)+'px'});a=im.animate([{transform:'translateX(0) rotate(0deg)'},{transform:`translateX(${dir*(W()+s+80)}px) rotate(${dir*R(540,1000)}deg)`}],{duration:R(1500,2600),delay:i*130,easing:'cubic-bezier(.3,.1,.5,1)',fill:'both'})}
+ else{Object.assign(im.style,{left:R(0,W()-s)+'px',top:-s-30+'px'});const r=R(-400,400);a=im.animate([{transform:'translateY(0) rotate(0deg)'},{transform:`translateY(${H()*.86+s}px) rotate(${r*.8}deg)`,offset:.78},{transform:`translateY(${H()*.86+s-R(30,90)}px) rotate(${r*.9}deg)`,offset:.88},{transform:`translateY(${H()+2*s+40}px) rotate(${r}deg)`}],{duration:R(1300,2300),delay:R(0,700),easing:'cubic-bezier(.45,0,1,1)',fill:'both'})}fin(im,a)}}
+function crackle(cols,x,y){for(let i=0;i<80;i++){const z=R(3,10),c=P(cols),p=el('fxp',{left:x+R(-1,1)*R(0,W()*.55)+'px',top:y+R(-1,1)*R(0,H()*.45)+'px',width:z+'px',height:z+'px',background:c,boxShadow:`0 0 ${z*2}px ${c}`});fin(p,p.animate([{transform:'scale(0)',opacity:0},{transform:'scale(1.9)',opacity:1,offset:.3},{transform:'scale(.2)',opacity:0}],{duration:R(260,650),delay:R(0,1200),fill:'both'}))}}
+function fizz(cols,x,y){for(let i=0;i<50;i++){const z=R(6,28),b=el('fxu',{left:R(0,W())+'px',top:H()+20+'px',width:z+'px',height:z+'px',borderColor:P(cols)});fin(b,b.animate([{transform:'translate(0,0)',opacity:0},{opacity:.9,offset:.12},{transform:`translate(${R(-50,50)}px,${-R(.35,1)*H()}px)`,opacity:0}],{duration:R(1300,2500),delay:R(0,800),easing:'ease-out',fill:'both'}))}crackle(cols,x,y)}
+function zap(cols,x,y){const f=el('fxf',{background:`radial-gradient(circle at ${x}px ${y}px,rgba(255,243,107,.85),rgba(63,208,255,.3) 40%,transparent 72%)`});fin(f,f.animate([{opacity:0},{opacity:.7,offset:.06},{opacity:0,offset:.18},{opacity:.5,offset:.28},{opacity:0}],{duration:800,fill:'forwards'}));
+ const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','fxz');sv.setAttribute('viewBox',`0 0 ${W()} ${H()}`);let h='';for(let k=0;k<5;k++){const a=R(0,6.28),len=R(.5,1)*Math.max(W(),H());let px=x,py=y,d=`M${x} ${y}`;for(let j=1;j<=10;j++){px=x+Math.cos(a)*len*j/10+R(-40,40);py=y+Math.sin(a)*len*j/10+R(-40,40);d+=` L${px} ${py}`}h+=`<path d="${d}" fill="none" stroke="${P(cols)}" stroke-width="${R(3,7)}" stroke-linejoin="bevel"/>`}sv.innerHTML=h;L.append(sv);
+ fin(sv,sv.animate([{opacity:0},{opacity:1,offset:.05},{opacity:.2,offset:.15},{opacity:1,offset:.25},{opacity:0}],{duration:900,fill:'forwards'}));crackle(cols,x,y)}
+function crumbs(cols,x,y){for(let i=0;i<55;i++){const z=R(7,26),p=el('fxc',{left:x-z/2+'px',top:y-z/2+'px',width:z+'px',height:z*R(.6,1)+'px',background:P(cols),clipPath:`polygon(${R(0,35)}% 0%,100% ${R(0,40)}%,${R(65,100)}% 100%,0% ${R(55,100)}%)`});const a=R(0,6.28),v=R(140,Math.max(W(),H())*.6),tx=Math.cos(a)*v,ty=Math.sin(a)*v*.75;fin(p,p.animate([{transform:'translate(0,0) rotate(0deg)'},{transform:`translate(${tx*.6}px,${ty*.6-90}px) rotate(${R(-200,200)}deg)`,offset:.4},{transform:`translate(${tx}px,${ty+H()*.7}px) rotate(${R(-560,560)}deg)`,opacity:0}],{duration:R(1300,2100),easing:'cubic-bezier(.2,.6,.6,1)',fill:'forwards'}))}}
+const RM=matchMedia('(prefers-reduced-motion:reduce)');const last=new Map();
+return (i,x,y)=>{if(RM.matches||L.childElementCount>260)return;const t=performance.now();if(t-(last.get(i)||0)<1300||t-(last.get('g')||0)<450)return;last.set(i,t);last.set('g',t);
+ const [k,m,c,o]=FK[i],col=c||[F[i][1]],src=`img/fl/${k}.webp`;
+ ({splash:()=>splash(x,y,col[0],o),drip:()=>drip(col[0]),roll:()=>sprites(src,'roll'),rain:()=>sprites(src,'rain'),crackle:()=>crackle(col,x,y),fizz:()=>fizz(col,x,y),zap:()=>zap(col,x,y),crumbs:()=>{crumbs(col,x,y)}})[m]()}})();
+const flTile=(f,i)=>`<button type="button" style="--c:${f[1]};--t:${f[3]||'#111'}" data-f="${i}"><span class="im"><img src="img/fl/${FK[i][0]}.webp" alt="" loading="lazy"></span><b>${f[0]}</b></button>`;
+const flShow=(b,ev)=>{const i=+b.dataset.f;$$('#fw button').forEach(x=>x.classList.toggle('on',x===b));const t=$('#ftxt');t.innerHTML=`<b style="color:${F[i][1]}">${F[i][0]}</b> ${F[i][2]}`;const r=b.getBoundingClientRect();FX(i,ev&&ev.clientX?ev.clientX:r.left+r.width/2,ev&&ev.clientY?ev.clientY:r.top+r.height/2)};
+const HOV=matchMedia('(hover:hover)').matches;
+$('#fw').innerHTML=F.map(flTile).join('');
+$('#fw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)flShow(b,e)});
+if(HOV)$$('#fw button').forEach(b=>b.addEventListener('mouseenter',e=>flShow(b,e)));
 $('#tg').innerHTML=T.map((t,i)=>`<a class="tm rv d${i%4}" href="${t[2]?'https://www.instagram.com/'+t[2]+'/':ATH}" target="_blank" rel="noopener"><b>${t[0]}</b><span>${t[1]}</span><em>${t[2]?'@'+t[2]:'Página de atletas'} ↗</em></a>`).join('');
 
 /* ---------- chapters ---------- */
@@ -1351,7 +1373,6 @@ const FLY={start:[['isolate',81,1,-6,0],['crealuxe',74,.6,8,1],['hydra',88,.6,-6
 about:[['whey80bc',80,.95,6,0],['milkiso',83,.62,-8,1]],
 flavour:[['cream',74,.72,-8,0],['cream2',88,.72,8,0],['sauce',81,.72,-4,1]],
 team:[['isolate1',80,1,6,0],['mag3',82,.6,-6,1]],
-care:[['rings',75,.8,-6,0],['brownie1',88,.6,8,0],['tender',81,.9,-4,1]],
 partner:[['wheynova',75.5,.82,6,0],['isoluxe',89,.66,-6,0],['intrawork',81,.72,4,1]]};
 const fly=$('#fly'),fps=$$('.fp'),cur=['','',''];let mx=0,my=0,cfg=[],pos=[];
 const layout=()=>{const W=fps[0].offsetWidth,vh=innerHeight,top=.15*vh,bot=.92*vh,gap=.03*vh;const rows=[];cfg.forEach(c=>{const h=W*(A[c[0]]||1.4)*c[2];rows[c[4]]=Math.max(rows[c[4]]||0,h)});const tot=rows.reduce((a,b)=>a+b,0)+gap*(rows.length-1),k=Math.min(1,(bot-top)/tot);let y=top+((bot-top)-tot*k)/2;const ry=rows.map(h=>{const r=y;y+=(h+gap)*k;return r});pos=cfg.map(c=>({x:c[1],y:ry[c[4]],s:c[2]*k,r:c[3]}))};
@@ -1381,7 +1402,7 @@ $('#ding').innerHTML=[...I1,...I2].map(([f,n],i)=>`<span class="a" style="--d:${
 const CATK={protein:['isolate','whey80','wheynova'],creatine:['crealuxe','clonapure','creatine'],perf:['prework','amino10','nostim'],hydra:['hydra','intrawork','intratrain'],health:['mag3','omega3','beauty'],food:['tender','cream','rings']};
 const pidx=k=>P.findIndex(p=>p[0]===k);
 const DK=['isolate','whey80','isoluxe','crealuxe','map','hydra','beauty','nasal','tender','flapjack'];$('#dcats').innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>DK.includes(p[0])).map(([p,i],j)=>`<button data-p="${i}" class="a" style="--d:${Math.min(j,6)+2};background:none;border:0;padding:0;text-align:left;color:#fff;display:flex;flex-direction:column;min-height:0;cursor:pointer"><span style="flex:1;min-height:0;border-radius:22px;overflow:hidden;background:#111;display:block">${PM[p[0]]==='v'?`<video src="vid/p/${p[0]}.mp4" poster="vid/p/${p[0]}.jpg" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:cover;display:block"></video>`:`<img src="img/lp/${p[0]}.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`}</span><b style="font-size:22px;font-weight:500;margin-top:12px;line-height:1.2">${esc(p[1])}</b></button>`).join('');
-$('#dflav').innerHTML=F.map(f=>`<span style="background:${f[1]};color:${f[3]||'#111'};border-radius:999px;padding:12px 24px;font-size:24px;font-weight:500">${f[0]}</span>`).join('');
+$('#dflav').innerHTML=F.map(flTile).join('');$$('#dflav button').forEach(b=>{const go=e=>{const i=+b.dataset.f;FX(i,e.clientX||innerWidth/2,e.clientY||innerHeight/2)};b.addEventListener('mouseenter',go);b.addEventListener('click',go)});
 $('#dteam').innerHTML=T.slice(0,12).map(t=>`<div style="border:1px solid var(--line);border-radius:18px;padding:16px 20px;background:var(--bg3)"><b style="font:italic 700 26px/1.1 var(--k);display:block">${t[0]}</b><span style="font-size:18px;color:var(--mute)">${t[1]}</span></div>`).join('');
 $('#dwhy').innerHTML=WHY.map((w,i)=>`<div class="a" style="--d:${i+2};display:flex;gap:22px;align-items:flex-start"><b style="font:italic 700 52px/1 var(--k);color:var(--gold);flex:none;width:104px;padding-right:8px">0${i+1}</b><div><b style="font:italic 700 36px/1.1 var(--k);display:block">${w[0]}</b><p class="sm" style="margin:8px 0 0;color:var(--mute)">${w[1]}</p></div></div>`).join('');
 const fit=()=>{stage.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080))};
@@ -1410,14 +1431,14 @@ else if(location.hash){const t=document.getElementById(location.hash.slice(1));t
 window.__deck={openDeck,show,closeDeck};
 }
 
-const EUM_T={countries:['Spain','France','Belgium','Luxembourg','Germany','Netherlands','Italy','Austria','Croatia','Slovenia','Czechia','Hungary','Poland','Ireland','Greece','Cyprus'],stops:[
+const EUM_T={countries:['Spain','France','Belgium','Luxembourg','Germany','Netherlands','Italy','Austria','Croatia','Slovenia','Czechia','Hungary','Poland','Ireland','Greece','Cyprus','Switzerland'],stops:[
 {t:'Toledo',s:'Sede, fábrica y laboratorio I+D',d:'En Yuncos formulamos y fabricamos todo lo que vendemos. Muy cerca, en Numancia de la Sagra, HAC Sport Center es nuestra casa del pádel.',tag:'Yuncos · Toledo',c:'toledo',z:2.3,hl:['Spain'],b:[['factory','toledo',-46],['padel','toledo',56,.8]]},
-{t:'A Coruña',s:'RC Deportivo',d:'Patrocinador del RC Deportivo, con la campaña «La fuerza del Dépor».',tag:'RC Deportivo',c:'coruna',z:2,b:[['stadium','coruna']]},
-{t:'Elda',s:'CD Eldense',d:'Alianza con el CD Eldense, firmada en el propio club.',tag:'CD Eldense',c:'elda',z:2,b:[['stadium','elda']]},
 {t:'Fitness Park',s:'Todos sus gimnasios de España',d:'Desde 2024 estamos en los 95 clubes Fitness Park de España: Madrid, Barcelona, Valencia, País Vasco, Murcia, Zaragoza, Sevilla, Gran Canaria, Alicante, Cádiz, A Coruña, Cantabria y Almería.',tag:'95 clubes',c:'fp_madrid',z:1.9,hl:['Spain'],b:[['gym','fp_madrid',0,.45],['gym','fp_barcelona',0,.45],['gym','fp_valencia',0,.45],['gym','fp_pvasco',0,.45],['gym','fp_murcia',0,.45],['gym','fp_zaragoza',0,.45],['gym','fp_sevilla',0,.45],['gym','fp_canarias',0,.45],['gym','fp_alicante',0,.45],['gym','fp_cadiz',0,.45],['gym','fp_coruna',0,.45],['gym','fp_cantabria',0,.45],['gym','fp_almeria',0,.45]]},
 {t:'Francia',s:'Tiendas especializadas',d:'Lescar, Castres, Montpellier y Oyonnax. Además, la marca gana reconocimiento dentro de Fitness Park.',tag:'Francia',c:'castres',z:1.7,hl:['France'],b:[['shop','lescar',0,.72],['shop','castres',0,.72],['shop','montpellier',0,.72],['shop','oyonnax',0,.72]]},
 {t:'Grecia',s:'Puntos de venta',d:'Nuestros productos ya están en tiendas de Grecia.',tag:'Grecia',c:'greece',z:1.9,hl:['Greece'],b:[['shop','greece']]},
 {t:'Chipre',s:'Distribuidor',d:'Un distribuidor en Chipre lleva iO.GENIX al Mediterráneo oriental.',tag:'Chipre',c:'cyprus',z:1.9,hl:['Cyprus'],b:[['warehouse','cyprus']]},
+{t:'Bélgica',s:'Nuevo mercado',d:'iO.GENIX ya está presente en Bélgica.',tag:'Bélgica',c:'belgium',z:1.9,hl:['Belgium'],b:[['shop','belgium']]},
+{t:'Suiza',s:'Nuevo mercado',d:'iO.GENIX ya está presente en Suiza.',tag:'Suiza',c:'swiss',z:1.9,hl:['Switzerland'],b:[['shop','swiss']]},
 {t:'Europa',s:'Envíos a 14 países',d:'Tienda online con entrega en 24–48 h en España, marketplace de Decathlon y envíos a España, Francia, Bélgica, Luxemburgo, Alemania, Países Bajos, Italia, Austria, Croacia, Eslovenia, Chequia, Hungría, Polonia e Irlanda.',tag:'14 países',z:1,hl:['Spain','France','Belgium','Luxembourg','Germany','Netherlands','Italy','Austria','Croatia','Slovenia','Czechia','Hungary','Poland','Ireland'],b:[['parcel','c_germany',0,.8],['parcel','c_ireland',0,.8],['parcel','c_netherlands',0,.8],['parcel','c_belgium',0,.8],['parcel','c_luxembourg',0,.8],['parcel','c_poland',0,.8],['parcel','c_czechia',0,.8],['parcel','c_austria',0,.8],['parcel','c_hungary',0,.8],['parcel','c_slovenia',0,.8],['parcel','c_croatia',0,.8],['parcel','c_italy',0,.8]]}]};
 if(window.initEUM){const q=x=>document.querySelector(x);initEUM(q('#eumw'),EUM_T);const ed=initEUM(q('#eumd'),EUM_T,{deck:true});new MutationObserver(()=>{if(ed.closest('.sl').classList.contains('on'))ed.eumShow()}).observe(ed.closest('.sl'),{attributes:true,attributeFilter:['class']})}
 
