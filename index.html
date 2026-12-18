@@ -1227,7 +1227,7 @@ body.dk{overflow:hidden}
 <dialog id="pm" aria-label="Ficha de producto"><div class="md" id="pmc"></div></dialog>
 <dialog id="lb" aria-label="Imagen"><div class="lbw"><button class="x" data-close aria-label="Cerrar">×</button><img alt=""></div></dialog>
 
-<script src="js/eu.js"></script>
+<script src="js/eu2.js"></script>
 <script src="js/eum.js"></script>
 <script>
 {
@@ -1313,11 +1313,11 @@ const cnt=k=>P.filter(p=>k==='all'||(k==='new'?p[6]:p[2]===k)).length;
 const PM={isolate:'v',whey80:'v',wheynova:'v',isoluxe:'v',chews:'v',milkiso:'v',crealuxe:'v',brownie:'v',intrawork:'i',casein:'i',proteinmass:'i',isowhey:'i',tender:'v',beauty:'v',collagenf:'v',flapjack:'v',map:'v',cream:'v',ksm66:'v',hydra:'v',nasal:'v',sauce:'v'};const FT=new Set(P.map((p,i)=>PM[p[0]]?i:-1).filter(i=>i>-1));let full=false;
 const pmed=k=>PM[k]==='v'?`<span class="pm"><video src="vid/p/${k}.mp4" poster="vid/p/${k}.jpg" muted loop playsinline preload="none"></video></span>`:`<span class="pm"><img src="img/lp/${k}.webp" alt="" loading="lazy"></span>`;
 $('#fil').innerHTML=[['all','Todos'],['new','Novedades'],...Object.entries(CATS)].map(([k,n],i)=>`<button data-k="${k}" aria-pressed="${i?'false':'true'}">${n}<i>${cnt(k)}</i></button>`).join('');
-$('#grid').innerHTML=P.map((p,i)=>`<button class="pc${FT.has(i)?' ft lf':''}" data-p="${i}" data-c="${p[2]}"${p[6]?' data-n="1"':''}>${p[6]?'<span class="nw">Nuevo</span>':''}${FT.has(i)?pmed(p[0]):`<img src="img/c/${p[0]}.webp" alt="" loading="lazy">`}<b>${esc(p[1])}</b><small>${CATS[p[2]]}</small></button>`).join('');
+$('#grid').innerHTML=P.map((p,i)=>`<button class="pc${FT.has(i)?' ft lf':''}" data-p="${i}" data-c="${p[2]}"${p[6]?' data-n="1"':''}>${FT.has(i)?pmed(p[0]):`<img src="img/c/${p[0]}.webp" alt="" loading="lazy">`}<b>${esc(p[1])}</b><small>${CATS[p[2]]}</small></button>`).join('');
 $('#fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#fil button').forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.dataset.k;$$('.pc').forEach(c=>c.classList.toggle('hide',k==='new'?!c.dataset.n:(k!=='all'&&c.dataset.c!==k)));$('#grid').classList.toggle('cut',k==='all'&&!full);$('#more').parentNode.hidden=k!=='all'||full});
 $('#more').onclick=()=>{full=true;$('#grid').classList.remove('cut');$('#more').parentNode.hidden=true};
 const pm=$('#pm'),pmc=$('#pmc');
-const openP=i=>{const p=P[i];pmc.innerHTML=`<button class="x" data-close aria-label="Cerrar">×</button><div class="pic"><img src="img/c/${p[0]}.webp" alt="${esc(p[1])}"></div><div class="tx"><span class="tag">${p[6]?'Novedad · ':''}${esc(p[3])}</span><h3>${esc(p[1])}</h3><p class="lead">${esc(p[4])}</p><p class="mute">Categoría: ${CATS[p[2]]}</p><div class="btns" style="margin-top:20px"><a class="btn f" href="${pURL(p)}" target="_blank" rel="noopener">Ver en la tienda</a></div>${INFO.has(p[0])?`<div class="info"><img src="img/i/${p[0]}.webp" alt="Infografía completa de ${esc(p[1])}" loading="lazy"></div><span class="hint">Desliza para ver la ficha completa</span>`:''}</div>`;pm.showModal()};
+const openP=i=>{const p=P[i];pmc.innerHTML=`<button class="x" data-close aria-label="Cerrar">×</button><div class="pic"><img src="img/c/${p[0]}.webp" alt="${esc(p[1])}"></div><div class="tx"><span class="tag">${esc(p[3])}</span><h3>${esc(p[1])}</h3><p class="lead">${esc(p[4])}</p><p class="mute">Categoría: ${CATS[p[2]]}</p><div class="btns" style="margin-top:20px"><a class="btn f" href="${pURL(p)}" target="_blank" rel="noopener">Ver en la tienda</a></div>${INFO.has(p[0])?`<div class="info"><img src="img/i/${p[0]}.webp" alt="Infografía completa de ${esc(p[1])}" loading="lazy"></div><span class="hint">Desliza para ver la ficha completa</span>`:''}</div>`;pm.showModal()};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-p]');if(c){openP(+c.dataset.p);return}if(e.target.closest('[data-close]')){e.target.closest('dialog').close();return}if(e.target.tagName==='DIALOG')e.target.close()});
 const NEWS=P.map((p,i)=>[p,i]).filter(([p])=>p[6]);
 $('#fw').innerHTML=F.map((f,i)=>`<button style="--c:${f[1]};--t:${f[3]||'#111'}" data-f="${i}">${f[0]}</button>`).join('');
@@ -1411,6 +1411,7 @@ const EUM_T={countries:['Spain','France','Belgium','Luxembourg','Germany','Nethe
 {t:'Toledo',s:'Sede, fábrica y laboratorio I+D',d:'En Yuncos formulamos y fabricamos todo lo que vendemos. Muy cerca, en Numancia de la Sagra, HAC Sport Center es nuestra casa del pádel.',tag:'Yuncos · Toledo',c:'toledo',z:2.3,hl:['Spain'],b:[['factory','toledo',-46],['padel','toledo',56,.8]]},
 {t:'A Coruña',s:'RC Deportivo',d:'Patrocinador del RC Deportivo, con la campaña «La fuerza del Dépor».',tag:'RC Deportivo',c:'coruna',z:2,b:[['stadium','coruna']]},
 {t:'Elda',s:'CD Eldense',d:'Alianza con el CD Eldense, firmada en el propio club.',tag:'CD Eldense',c:'elda',z:2,b:[['stadium','elda']]},
+{t:'Fitness Park',s:'Todos sus gimnasios de España',d:'Desde 2024 estamos en los 95 clubes Fitness Park de España: Madrid, Barcelona, Valencia, País Vasco, Murcia, Zaragoza, Sevilla, Gran Canaria, Alicante, Cádiz, A Coruña, Cantabria y Almería.',tag:'95 clubes',c:'fp_madrid',z:1.9,hl:['Spain'],b:[['gym','fp_madrid',0,.45],['gym','fp_barcelona',0,.45],['gym','fp_valencia',0,.45],['gym','fp_pvasco',0,.45],['gym','fp_murcia',0,.45],['gym','fp_zaragoza',0,.45],['gym','fp_sevilla',0,.45],['gym','fp_canarias',0,.45],['gym','fp_alicante',0,.45],['gym','fp_cadiz',0,.45],['gym','fp_coruna',0,.45],['gym','fp_cantabria',0,.45],['gym','fp_almeria',0,.45]]},
 {t:'Francia',s:'Tiendas especializadas',d:'Lescar, Castres, Montpellier y Oyonnax. Además, la marca gana reconocimiento dentro de Fitness Park.',tag:'Francia',c:'castres',z:1.7,hl:['France'],b:[['shop','lescar',0,.72],['shop','castres',0,.72],['shop','montpellier',0,.72],['shop','oyonnax',0,.72]]},
 {t:'Grecia',s:'Puntos de venta',d:'Nuestros productos ya están en tiendas de Grecia.',tag:'Grecia',c:'greece',z:1.9,hl:['Greece'],b:[['shop','greece']]},
 {t:'Chipre',s:'Distribuidor',d:'Un distribuidor en Chipre lleva iO.GENIX al Mediterráneo oriental.',tag:'Chipre',c:'cyprus',z:1.9,hl:['Cyprus'],b:[['warehouse','cyprus']]},
