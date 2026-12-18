@@ -143,7 +143,13 @@ header .lg{width:clamp(110px,10vw,148px)}
 /* phones: caption sits under the frame, never over the video */
 .phone{width:clamp(190px,16vw,270px);margin:0;flex:none}
 .phone video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:28px;border:6px solid #000;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px var(--line);background:#000}
-.phone figcaption{margin-top:12px;font-size:13px;line-height:1.4;color:var(--mute);text-align:center}
+.phone{display:block;color:inherit;text-decoration:none}
+.phone .pv{position:relative;display:block}
+.phone .pv::after{content:"";position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:rgba(10,10,12,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23F7C531'/%3E%3C/svg%3E") 55% 50%/30px no-repeat;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px);transition:transform .35s var(--ease),background-color .35s}
+.phone:hover .pv::after,.phone:focus-visible .pv::after{transform:scale(1.12);background-color:rgba(10,10,12,.8)}
+.phone .fc{display:block;margin-top:12px;font-size:13px;line-height:1.4;color:var(--mute);text-align:center}
+.phone .fc b{display:block;margin-top:4px;font-weight:600;color:var(--gold)}
+.phone:hover .fc b{text-decoration:underline}
 .phones{display:flex;gap:clamp(14px,1.6vw,26px);align-items:flex-start}
 .phones .phone:nth-child(2){margin-top:8vh}
 .media2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,70px);align-items:center}
@@ -188,7 +194,10 @@ header .lg{width:clamp(110px,10vw,148px)}
 .tabs button img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}
 .tabs button[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold)}
 .club{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center}
-.club.on{display:grid;animation:cin .8s var(--ease)}
+.club.on{display:grid}
+#football .lead{margin-bottom:clamp(30px,5vh,56px)}
+.club+.club{margin-top:clamp(48px,7vh,88px);padding-top:clamp(40px,6vh,72px);border-top:1px solid var(--line)}
+.club .crest{display:block;width:64px;height:64px;object-fit:contain;background:#fff;border-radius:50%;padding:6px;margin-bottom:18px}
 @keyframes cin{from{opacity:0;transform:translateY(24px)}}
 .club h3{font-size:clamp(30px,3.2vw,52px);margin-bottom:14px}
 .club ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px}
@@ -381,6 +390,9 @@ body.dk{overflow:hidden}
 .sl .ph9{border-radius:34px;border:7px solid #000;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px var(--line);background:#000}
 .sl .ph9 video{width:100%;height:100%;object-fit:cover}
 .sl .cap{font-size:20px;color:var(--mute);text-align:center;margin-top:14px;line-height:1.3}
+.sl .cap b{display:block;margin-top:6px;font-size:18px;color:var(--gold);font-weight:600}
+.sl .yl{position:relative}
+.sl .yl::after{content:"";position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(10,10,12,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23F7C531'/%3E%3C/svg%3E") 55% 50%/44px no-repeat;border:1px solid rgba(255,255,255,.35)}
 .sl .card{background:var(--bg3);border:1px solid var(--line);border-radius:26px;padding:34px}
 .sl .card h3{font-size:42px;color:var(--gold);margin-bottom:14px}
 .sl .card p{font-size:24px;margin:0}
@@ -621,16 +633,12 @@ body.dk{overflow:hidden}
         <div class="badges rv d3"><span>Certificación GMP · SGS</span><span>Laboratorio I+D propio</span><span>Fórmulas pensadas para alergias e intolerancias</span><span>Logística propia</span></div>
       </div>
       <div class="phones rv d2">
-        <figure class="phone"><video src="vid/factory.mp4" poster="vid/factory.jpg" muted loop playsinline preload="none"></video><figcaption>Dentro de la fábrica iO.GENIX</figcaption></figure>
-        <figure class="phone"><video src="vid/creapure.mp4" poster="vid/creapure.jpg" muted loop playsinline preload="none"></video><figcaption>Nuestra visita a Creapure®, Alemania</figcaption></figure>
+        <a class="phone" href="https://youtu.be/T99jplHz3DM" target="_blank" rel="noopener" aria-label="Ver en YouTube: Así desarrollamos nuestros productos"><span class="pv"><video src="vid/factory.mp4" poster="vid/factory.jpg" muted loop playsinline preload="none"></video></span><span class="fc">Así desarrollamos nuestros productos<b>Ver el vídeo completo en YouTube ↗</b></span></a>
+        <a class="phone" href="https://www.youtube.com/watch?v=nCDmEafCPSk" target="_blank" rel="noopener" aria-label="Ver en YouTube: nuestra visita a Alzchem, fabricante de Creapure®"><span class="pv"><video src="vid/creapure.mp4" poster="vid/creapure.jpg" muted loop playsinline preload="none"></video></span><span class="fc">Nuestra visita a Creapure®, en Alemania<b>Ver el vídeo completo en YouTube ↗</b></span></a>
       </div>
     </div>
     <div class="steps rv" id="steps"></div>
     <p id="stxt" aria-live="polite"></p>
-    <div class="vgrid">
-      <a class="vid rv" href="https://youtu.be/T99jplHz3DM" target="_blank" rel="noopener"><img src="img/l/yt_lab.webp" alt="" loading="lazy"><span><i class="pl"></i><span><small>YouTube</small>Así desarrollamos nuestros productos</span></span></a>
-      <a class="vid rv d1" href="https://www.youtube.com/watch?v=nCDmEafCPSk" target="_blank" rel="noopener"><img src="img/l/yt_creapure.webp" alt="" loading="lazy"><span><i class="pl"></i><span><small>YouTube</small>De dónde viene tu creatina: nuestra visita a Alzchem, fabricante de Creapure®</span></span></a>
-    </div>
   </div>
 </section>
 
@@ -652,20 +660,17 @@ body.dk{overflow:hidden}
     <span class="lab rv">En el campo</span>
     <h2 class="wd">El fútbol profesional <span class="g">se mueve con iO.GENIX.</span></h2>
     <p class="lead rv d2" style="margin-top:20px">En la temporada 2026/27 debutamos en el fútbol profesional de la mano de dos clubes históricos.</p>
-    <div class="tabs rv d3" role="tablist">
-      <button role="tab" aria-selected="true" aria-controls="c-depor" id="t-depor"><img src="img/l/depor_crest.webp" alt="">RC Deportivo</button>
-      <button role="tab" aria-selected="false" aria-controls="c-eld" id="t-eld"><img src="img/l/eldense_crest.webp" alt="">CD Eldense</button>
-    </div>
-    <div class="club on" id="c-depor" role="tabpanel" aria-labelledby="t-depor">
+    <div class="club on" id="c-depor">
       <div>
+        <img class="crest" src="img/l/depor_crest.webp" alt="Escudo del RC Deportivo">
         <span class="tag">Patrocinador y proveedor oficial · 2026/27</span>
         <h3>RC Deportivo de La Coruña</h3>
-        <p class="mute">Patrocinador oficial y proveedor oficial de nutrición deportiva del primer equipo masculino y del Dépor ABANCA, el primer equipo femenino.</p>
+        <p class="mute">iO.GENIX es patrocinador oficial y proveedor oficial de nutrición deportiva del primer equipo masculino y del Dépor ABANCA, el primer equipo femenino.</p>
         <ul>
-          <li>Presencia de marca en el Estadio ABANCA-RIAZOR</li>
-          <li>Visibilidad en los canales del club y en las retransmisiones de Dépor Live</li>
-          <li>Entradas VIP, zona hospitality y producto para los equipos</li>
-          <li>Guías de nutrición para la afición, en el gimnasio y en casa</li>
+          <li>Apoyo a los dos primeros equipos durante toda la temporada 2026/27</li>
+          <li>Producto de nutrición deportiva para el primer equipo masculino y el Dépor ABANCA</li>
+          <li>Suplementación para entrenamientos, partidos y recuperación</li>
+          <li>Guías de nutrición para la afición, para entrenar en el gimnasio y en casa</li>
         </ul>
         <div class="btns"><a class="btn f" href="https://www.rcdeportivo.es/es/noticias/io-genix-se-une-al-depor-como-patrocinador-y-proveedor-oficial-durante-la-temporada-2026-27" target="_blank" rel="noopener">Anuncio del club</a><a class="btn" href="https://www.instagram.com/p/DdRGk-EFRCf/" target="_blank" rel="noopener">Verlo en Instagram</a></div>
       </div>
@@ -675,8 +680,9 @@ body.dk{overflow:hidden}
         <figure class="vf"><video src="vid/depor_riazor.mp4" poster="vid/depor_riazor.jpg" muted loop playsinline preload="none" aria-label="Partido del Deportivo en Riazor con las vallas y los anillos LED de iO.GENIX"></video></figure>
       </div>
     </div>
-    <div class="club" id="c-eld" role="tabpanel" aria-labelledby="t-eld">
+    <div class="club on" id="c-eld">
       <div>
+        <img class="crest" src="img/l/eldense_crest.webp" alt="Escudo del CD Eldense">
         <span class="tag">Socio comercial · 2026/27</span>
         <h3>CD Eldense</h3>
         <p class="mute">iO.GENIX se suma al proyecto del Eldense como socio comercial y suministra sus productos al primer equipo, para acompañar a los jugadores en su preparación y recuperación durante toda la temporada.</p>
@@ -982,8 +988,8 @@ body.dk{overflow:hidden}
       <p class="a" style="--d:2;margin-top:30px">Investigación, formulación, producción, envasado y logística bajo un mismo techo, en una planta con certificación GMP.</p>
       <div class="a" style="--d:3;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px" id="dsteps"></div>
     </div>
-    <div class="a" style="--d:2;position:absolute;left:900px;top:0;width:340px"><div class="ph9" style="height:604px"><video src="vid/factory.mp4" poster="vid/factory.jpg" muted loop playsinline preload="none"></video></div><div class="cap">Dentro de la fábrica iO.GENIX</div></div>
-    <div class="a" style="--d:3;position:absolute;right:0;top:120px;width:340px"><div class="ph9" style="height:604px"><video src="vid/creapure.mp4" poster="vid/creapure.jpg" muted loop playsinline preload="none"></video></div><div class="cap">Nuestra visita a Creapure®, Alemania</div></div>
+    <div class="a" style="--d:2;position:absolute;left:900px;top:0;width:340px"><a class="ph9 yl" href="https://youtu.be/T99jplHz3DM" target="_blank" rel="noopener" style="display:block;height:604px"><video src="vid/factory.mp4" poster="vid/factory.jpg" muted loop playsinline preload="none"></video></a><div class="cap">Así desarrollamos nuestros productos<b>Ver en YouTube ↗</b></div></div>
+    <div class="a" style="--d:3;position:absolute;right:0;top:120px;width:340px"><a class="ph9 yl" href="https://www.youtube.com/watch?v=nCDmEafCPSk" target="_blank" rel="noopener" style="display:block;height:604px"><video src="vid/creapure.mp4" poster="vid/creapure.jpg" muted loop playsinline preload="none"></video></a><div class="cap">Nuestra visita a Creapure®, en Alemania<b>Ver en YouTube ↗</b></div></div>
   </div>
 </section>
 
@@ -993,10 +999,6 @@ body.dk{overflow:hidden}
       <span class="lab a">Ingredientes con evidencia científica</span>
       <h2 class="a" style="--d:1;font-size:86px">Materias primas patentadas, <span class="g">sin atajos.</span></h2>
       <p class="a sm" style="--d:2;margin-top:28px">Primero estudiamos cada ingrediente: sinergias, dosis, momento de toma y contraindicaciones.</p>
-      <div class="a" style="--d:3;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px">
-        <a class="vid" href="https://youtu.be/T99jplHz3DM" target="_blank" rel="noopener"><img src="img/l/yt_lab.webp" alt=""><span style="font-size:19px"><i class="pl"></i>Así desarrollamos nuestros productos</span></a>
-        <a class="vid" href="https://www.youtube.com/watch?v=nCDmEafCPSk" target="_blank" rel="noopener"><img src="img/l/yt_creapure.webp" alt=""><span style="font-size:19px"><i class="pl"></i>Nuestra visita a Creapure®</span></a>
-      </div>
     </div>
     <div id="ding" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-content:center;gap:12px"></div>
   </div>
@@ -1005,12 +1007,13 @@ body.dk{overflow:hidden}
 <section class="sl" data-t="RC Deportivo">
   <div class="z" style="display:grid;grid-template-columns:800px 1fr;gap:70px">
     <div style="display:flex;flex-direction:column;justify-content:center">
-      <div class="a" style="display:flex;align-items:center;gap:22px;margin-bottom:26px"><img src="img/l/depor_crest.webp" alt="" style="width:84px;height:84px;object-fit:contain;background:#fff;border-radius:50%;padding:8px"><span class="lab" style="margin:0">En el campo · 2026/27</span></div>
-      <h2 class="a" style="--d:1;font-size:88px">Proveedor oficial del <span class="g">RC Deportivo.</span></h2>
+      <div class="a" style="display:flex;align-items:center;gap:22px;margin-bottom:26px"><img src="img/l/depor_crest.webp" alt="" style="width:84px;height:84px;object-fit:contain;background:#fff;border-radius:50%;padding:8px"><span class="lab" style="margin:0">Patrocinador y proveedor oficial · 2026/27</span></div>
+      <h2 class="a" style="--d:1;font-size:88px">RC Deportivo <span class="g">de La Coruña.</span></h2>
       <ul class="bul a" style="--d:2">
-        <li>Patrocinador y proveedor de nutrición deportiva del primer equipo masculino y del Dépor ABANCA</li>
-        <li>Presencia en el Estadio ABANCA-RIAZOR y en Dépor Live</li>
-        <li>Hospitality VIP, suministro de producto y guías de nutrición para la afición</li>
+        <li>Apoyo a los dos primeros equipos durante toda la temporada 2026/27</li>
+        <li>Producto de nutrición deportiva para el primer equipo masculino y el Dépor ABANCA</li>
+        <li>Suplementación para entrenamientos, partidos y recuperación</li>
+        <li>Guías de nutrición para la afición, para entrenar en el gimnasio y en casa</li>
       </ul>
       <div class="btns a" style="--d:3;margin-top:34px"><a class="btn f" href="https://www.rcdeportivo.es/es/noticias/io-genix-se-une-al-depor-como-patrocinador-y-proveedor-oficial-durante-la-temporada-2026-27" target="_blank" rel="noopener">Anuncio del club</a></div>
     </div>
@@ -1289,7 +1292,7 @@ const S=[['Investigar','Laboratorio I+D','Estudiamos qué dice la ciencia de cad
 const I1=[['creapure','Creapure®'],['carnipure','Carnipure®'],['lacprodan','Lacprodan®'],['promiko','Promiko®'],['optipep','Optipep®'],['kyowa','Kyowa Quality®'],['clusterdextrin','Cluster Dextrin™'],['palatinose','Palatinose™'],['ksm66','KSM-66®'],['velox','Velox™'],['astragin','AstraGin®'],['digezyme','DigeZyme®'],['bioperine','BioPerine®'],['fortigel','Fortigel®'],['verisol','Verisol®'],['vinitrox','Vinitrox™'],['testofen','Testofen®'],['carnosyn','CarnoSyn®'],['lactospore','LactoSpore®']];
 const I2=[['krealkalyn','Kre-Alkalyn®'],['vitacherry','VitaCherry® Sport'],['isolac','Isolac®'],['pronativ','Pronativ®'],['volactive','Volactive®'],['coffeine','Coffeine®'],['enostim','enoSTIM™'],['glyceromax','GlyceroMax®'],['sinetrol','Sinetrol®'],['primavie','PrimaVie®'],['supercitrimax','Super CitriMax®'],['vitaberry','VitaBerry®'],['vitaveggie','VitaVeggie®'],['lactomin','Lactomin®'],['cactinea','Cactinea™'],['fabenol','Fabenol®'],['sweetleaf','SweetLeaf®'],['s7','S7™'],['friendofthesea','Friend of the Sea®']];
 const F=[['Candy Crackle','#ff6fb5','Crealuxe con Petazeta® de verdad.'],['Cola Crackle','#7a3b1f','Crealuxe con Petazeta® de verdad, sabor cola.','#fff'],['Petit Yogurt','#ffd0e1','El sabor de la infancia, ahora en un shaker.'],['Pistachio Gelato','#b8d98a','Todo el sabor del pistacho, cremoso como un helado italiano.'],['Energy Drink','#3fd0ff','Creatina con sabor a bebida energética.'],['Sandía','#ff5a6a','Fresca y jugosa, para hidratarte entrenando.'],['Yogur griego con arándanos','#a7a6ff','Yogur cremoso con arándanos.'],['Mango Loco','#ffb22e','Un favorito tropical.'],['Ice Tea melocotón','#ffb38a','Ligero y refrescante.'],['White Choco Rings','#f4ecd8','Un favorito en Isolate y Whey 80.'],['Bombón Rocher','#9b6a3d','Avena con un toque de bombón de chocolate.','#fff'],['Croissant','#f0c36a','Harina de avena con sabor a cruasán recién hecho.'],['Black Cookies','#2b2b2b','Galletas de cacao negro.','#fff'],['Speculoos','#c98b4a','Sabor a galleta caramelizada.'],['Galleta María','#e8c98f','La galleta clásica del desayuno.'],['Choco Amazónico','#5c3a22','Nuestra Protein Cream de chocolate.','#fff'],['Cookies Dream','#e3b46a','Protein Cream con trocitos de galleta.']];
-const T=[['Cristian Toro','Campeón olímpico de piragüismo','torocarballo'],['Franco Tenaglia','Campeón BKFC de boxeo sin guantes','fran_tenaglia'],['Roberto del Amo','Presentador del pódcast','robertodelamo'],['Nabil Antxía','Entrenador y presentador del pódcast','nabil_antxia'],['Pablo Llopis','Team iO.GENIX','pablo_llopis9'],['Sergio Estepa','Team iO.GENIX','sergioestepa_'],['Alicia Romero','Team iO.GENIX','aliiciaromeroo'],['Patricia Álamo','Team iO.GENIX','patriciaalamo_fitness'],['Denis Rose','Team iO.GENIX','denisrosee'],['Madelman','Team iO.GENIX','madelman_']];
+const T=[['Cristian Toro','Campeón olímpico de piragüismo','torocarballo'],['Roberto del Amo','Presentador del pódcast','robertodelamo'],['Nabil Antxía','Entrenador y presentador del pódcast','nabil_antxia'],['Pablo Llopis','Team iO.GENIX','pablo_llopis9'],['Sergio Estepa','Team iO.GENIX','sergioestepa_'],['Alicia Romero','Team iO.GENIX','aliiciaromeroo'],['Patricia Álamo','Team iO.GENIX','patriciaalamo_fitness'],['Denis Rose','Team iO.GENIX','denisrosee']];
 const ATH=SHOP+'content/15-atletas-iogenix';
 const B=[['blog3','Omega 3: beneficios y dónde encontrarlo','omega-3-beneficios-y-donde-encontrarlo'],['blog4','Metabolismo y pérdida de grasa','metabolismo-y-su-relacion-con-la-perdida-de-g'],['blog5','Una dieta vegana equilibrada','dieta-vegana-equilibrada-descubre-los-mejores'],['blog7','Preentrenos: todo lo que necesitas saber','pre-entrenos-todo-lo-que-necesitas-saber']];
 const WHY=[['Fabricamos nosotros mismos','Fábrica con certificación GMP y laboratorio I+D propios.'],['Un catálogo para cada deportista','Más de 150 productos y lanzamientos constantes.'],['Avalados por el deporte profesional','RC Deportivo, CD Eldense y HAC Sport Center.'],['Marketing que hace vender','Fotografía, vídeo y redes sociales con equipo propio.'],['Logística propia','24–48 h en España y envíos a 14 países.'],['Pioneros en sabor','Sabores que hacen repetir.']];
@@ -1329,7 +1332,7 @@ const menu=$('#menu'),mb=$('#mb');
 const tm=o=>{menu.classList.toggle('o',o);mb.setAttribute('aria-expanded',o)};
 mb.onclick=()=>tm(!menu.classList.contains('o'));$('#mc').onclick=()=>tm(false);
 $('#mnav').addEventListener('click',e=>{if(e.target.closest('a'))tm(false)});
-$$('.tabs [role=tab]').forEach(t=>t.addEventListener('click',()=>{$$('.tabs [role=tab]').forEach(x=>x.setAttribute('aria-selected',x===t));$$('.club').forEach(c=>c.classList.toggle('on',c.id===t.getAttribute('aria-controls')))}));
+
 const lb=$('#lb');
 document.addEventListener('click',e=>{if(document.body.classList.contains('dk'))return;const f=e.target.closest('.mos figure,.cg figure,.pstrip figure,.tg2 figure,.wr .ph,.hgal figure,.fcs figure,[data-zoom]');if(!f)return;const im=f.tagName==='IMG'?f:f.querySelector('img');if(!im)return;$('img',lb).src=im.currentSrc||im.src;$('img',lb).alt=im.alt;lb.showModal()});
 $$('.wd').forEach(h=>{let n=0;const walk=el=>{[...el.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const o=document.createElement('span');o.className='w';const i=document.createElement('span');i.textContent=w;i.style.setProperty('--i',n++);o.append(i);f.append(o)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(h)});
