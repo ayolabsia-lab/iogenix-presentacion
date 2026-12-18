@@ -221,6 +221,8 @@ header .lg{width:clamp(110px,10vw,148px)}
 .pstrip figure{margin:0;aspect-ratio:4/5;border-radius:18px;overflow:hidden;cursor:zoom-in}
 .pstrip img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .pstrip figure:hover img{transform:scale(1.06)}
+.pstrip.one{grid-template-columns:minmax(0,1fr);max-width:1000px}
+.pstrip.one figure{aspect-ratio:16/9}
 
 /* everyday */
 .map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6vh}
@@ -434,6 +436,7 @@ body.dk{overflow:hidden}
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mvv,.map{grid-template-columns:minmax(0,1fr)}
 .pstrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pstrip.one{grid-template-columns:minmax(0,1fr)}
 .md{grid-template-columns:minmax(0,1fr)}
 .md .pic{padding:24px}.md .pic img{max-height:28vh}
 .wr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -590,10 +593,10 @@ body.dk{overflow:hidden}
         <p class="rv d3 mute">Nos dedicamos a una sola cosa y a fondo: nutrición deportiva y alimentación saludable, con las mejores patentes e ingredientes, para deportes de fuerza, de resistencia y de equipo.</p>
       </div>
       <div class="mos rv d2">
-        <figure class="a"><img src="img/l/about_studio.webp" alt="Jesús y Miguel, atletas de iO.GENIX, en una sesión de estudio" loading="lazy"></figure>
+        <figure class="a"><img src="img/l/team_duo.webp" alt="Jesús y Miguel, atletas de iO.GENIX, en una sesión de estudio" loading="lazy" style="object-position:50% 30%"></figure>
         <figure class="b"><img src="img/l/about_duo.webp" alt="Jesús y Miguel con camisetas iO.GENIX" loading="lazy" style="object-position:50% 30%"></figure>
-        <figure class="c"><img src="img/l/about_fpark.webp" alt="Equipo de iO.GENIX con sudaderas de la marca en el evento de Fitness Park" loading="lazy" style="object-position:50% 35%"></figure>
-        <figure class="d"><img src="img/l/r_about.webp" alt="Atleta del equipo con sudadera iO.GENIX en el gimnasio" loading="lazy"></figure>
+        <figure class="c"><img src="img/l/team_mario.webp" alt="Mario, atleta de iO.GENIX, con la camiseta blanca de la marca" loading="lazy" style="object-position:50% 25%"></figure>
+        <figure class="d"><img src="img/l/team_miguel.webp" alt="Miguel, atleta de iO.GENIX, en el estudio" loading="lazy" style="object-position:50% 20%"></figure>
       </div>
     </div>
     <div class="stats">
@@ -715,11 +718,8 @@ body.dk{overflow:hidden}
       </div>
       <figure class="phone rv d2"><video src="vid/padel.mp4" poster="vid/padel.jpg" muted loop playsinline preload="none"></video><figcaption>iO.GENIX en HAC Sport Center</figcaption></figure>
     </div>
-    <div class="pstrip">
+    <div class="pstrip one">
       <figure class="rv"><img src="img/l/hac_court.webp" alt="Lonas de iO.GENIX en la pista de pádel" loading="lazy"></figure>
-      <figure class="rv d1"><img src="img/l/padel_reto1.webp" alt="Reto de pádel de iO.GENIX en HAC Sport Center, con las lonas de la marca al fondo" loading="lazy"></figure>
-      <figure class="rv d2"><img src="img/l/padel_reto2.webp" alt="Jugador con la camiseta iO.GENIX número 10 en la pista" loading="lazy"></figure>
-      <figure class="rv d3 pvid"><video src="vid/padelreto.mp4" poster="vid/padelreto.jpg" muted loop playsinline preload="none"></video><figcaption>Reto de pádel con Nabil Antxía y Roberto del Amo</figcaption></figure>
     </div>
     <div class="hacx">
       <div class="hx">
@@ -815,8 +815,8 @@ body.dk{overflow:hidden}
     <p class="lead rv d2" style="margin-top:22px">Campeones, entrenadores y creadores que usan, prueban y ayudan a desarrollar nuestros productos. Síguelos y aprende con ellos de nutrición y entrenamiento.</p>
     <div class="tg" id="tg"></div>
     <div class="tg2">
-      <figure class="rv"><img src="img/l/r_drink.webp" alt="Atleta bebiendo de su shaker iO.GENIX durante el entrenamiento" loading="lazy"></figure>
-      <figure class="rv d1"><img src="img/l/r_press.webp" alt="Entrenamiento en máquina con camiseta iO.GENIX" loading="lazy"></figure>
+      <figure class="rv"><img src="img/l/m_track.webp" alt="Atleta descansando en una pista de atletismo con Isolate Professional" loading="lazy"></figure>
+      <figure class="rv d1"><img src="img/l/m_shaker_man.webp" alt="Atleta con un shaker e Isolate Professional" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -855,7 +855,7 @@ body.dk{overflow:hidden}
     <p class="lead rv d2" style="margin-top:22px">Básicos en negro con un diseño limpio: sudaderas, camisetas, tops, pantalones cortos y accesorios, además de un amplio merchandising. Esta temporada, nuestra camiseta edición especial Mundial 2026 va de regalo en pedidos de más de 129 €.</p>
     <div class="wr">
       <figure class="rv"><div class="ph"><img src="img/l/r_hoodie.webp" alt="Sudadera iO.GENIX" loading="lazy"></div></figure>
-      <figure class="rv d1"><div class="ph"><img src="img/l/r_coll.webp" alt="Sudadera iO.GENIX en el gimnasio" loading="lazy"></div><figcaption>Colección de entrenamiento</figcaption></figure>
+      <figure class="rv d1"><div class="ph"><img src="img/l/wear_black.webp" alt="Sudadera negra iO.GENIX" loading="lazy" style="object-position:50% 20%"></div><figcaption>Colección de entrenamiento</figcaption></figure>
       <figure class="rv d2"><video src="vid/mundial.mp4" poster="vid/mundial.jpg" muted loop playsinline preload="none"></video><figcaption>Camiseta edición especial Mundial 2026</figcaption></figure>
     </div>
     <div class="btns rv" style="margin-top:26px"><a class="btn f" href="https://www.instagram.com/reel/DZfDFGrDLns/" target="_blank" rel="noopener">Ver la camiseta del Mundial</a><a class="btn" href="https://tienda.iogenixnutrition.com/busqueda?controller=search&amp;s=camiseta" target="_blank" rel="noopener">Comprar Fit Wear</a></div>
@@ -937,8 +937,8 @@ body.dk{overflow:hidden}
     </div>
     <div class="a" style="--d:2;position:absolute;left:900px;right:0;top:0;bottom:0;display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:18px">
       <div class="ph" style="grid-row:span 2"><img src="img/l/about_duo.webp" alt="" style="object-position:50% 30%"></div>
-      <div class="ph"><img src="img/l/about_studio.webp" alt=""></div>
-      <div class="ph"><img src="img/l/about_fpark.webp" alt="" style="object-position:50% 35%"></div>
+      <div class="ph"><img src="img/l/team_duo.webp" alt="" style="object-position:50% 30%"></div>
+      <div class="ph"><img src="img/l/team_mario.webp" alt="" style="object-position:50% 25%"></div>
     </div>
   </div>
 </section>
@@ -1139,8 +1139,8 @@ body.dk{overflow:hidden}
       <div class="a" id="dteam" style="--d:2;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px"></div>
     </div>
     <div class="a" style="--d:2;display:grid;grid-template-rows:1fr 1fr;gap:18px">
-      <div class="ph"><img src="img/l/r_drink.webp" alt="Atleta bebiendo de su shaker iO.GENIX durante el entrenamiento"></div>
-      <div class="ph"><img src="img/l/r_press.webp" alt="Entrenamiento en máquina con camiseta iO.GENIX"></div>
+      <div class="ph"><img src="img/l/m_track.webp" alt=""></div>
+      <div class="ph"><img src="img/l/m_shaker_man.webp" alt=""></div>
     </div>
   </div>
 </section>
@@ -1169,7 +1169,7 @@ body.dk{overflow:hidden}
       <p class="a sm" style="--d:2;margin-top:26px">Básicos en negro con un diseño limpio y un amplio merchandising. Nuestra camiseta del Mundial 2026 va de regalo en pedidos de más de 129 €.</p>
     </div>
     <div class="a" style="--d:2;display:grid;grid-template-rows:1.25fr 1fr;gap:18px">
-      <div class="ph"><img src="img/l/r_coll.webp" alt="" style="object-position:50% 0"></div>
+      <div class="ph"><img src="img/l/wear_black.webp" alt="" style="object-position:50% 20%"></div>
       <div class="ph"><img src="img/l/r_hoodie.webp" alt="" style="object-position:50% 30%"></div>
     </div>
     <div class="a" style="--d:3;display:flex;flex-direction:column;justify-content:center"><div class="ph9" style="height:711px"><video src="vid/mundial.mp4" poster="vid/mundial.jpg" muted loop playsinline preload="none"></video></div><div class="cap">Camiseta del Mundial 2026</div></div>
