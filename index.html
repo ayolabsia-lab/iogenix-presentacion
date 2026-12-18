@@ -1339,8 +1339,11 @@ $$('.wd').forEach(h=>{let n=0;const walk=el=>{[...el.childNodes].forEach(c=>{if(
 const count=el=>{const to=+el.dataset.count,suf=el.dataset.suf||'',plain='plain'in el.dataset,from=plain?to-40:0,t0=performance.now(),d=1500;const tick=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(from+(to-from)*(1-(1-k)**3));el.textContent=v+suf;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');$$('[data-count]',e.target).forEach(count);ro.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
 $$('.rv,.wd').forEach(el=>ro.observe(el));
-const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(document.body.classList.contains('dk'))return;if(e.isIntersecting){v.preload='auto';const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.2});
+const vis=new Set();const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)vis.add(v);else vis.delete(v);if(document.body.classList.contains('dk'))return;if(e.isIntersecting){v.preload='auto';const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.2});
 $$('main video').forEach(v=>vo.observe(v));
+/* phones that block autoplay (battery saver): start visible videos on the first touch */
+const kickV=()=>{const L=document.body.classList.contains('dk')?$$('.sl.on video'):[...vis];L.forEach(v=>{if(v.paused){v.preload='auto';const p=v.play();p&&p.catch(()=>{})}})};['touchstart','touchend','click','keydown'].forEach(t=>addEventListener(t,kickV,{passive:true}));
+addEventListener('scroll',()=>{clearTimeout(kickV.t);kickV.t=setTimeout(kickV,150)},{passive:true});
 
 /* ---------- floating products: [key, x(vw centre), scale, rotation, row] ---------- */
 const A={isolate:1.51,crealuxe:1.59,hydra:1.59,whey80:1.51,milkiso:1.52,cream:1.27,cream2:1.27,sauce:1.33,isolate1:1.36,mag3:1.14,rings:1.2,brownie1:1.03,tender:.3,wheynova:1.51,isoluxe:1.51,intrawork:1.36};
